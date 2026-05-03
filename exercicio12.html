@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 12 — Evento de Digitação</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        input { padding: 8px; font-size: 16px; width: 300px; }
+        #preview { margin-top: 20px; padding: 10px; background-color: #f0f0f0; border-radius: 5px; min-height: 30px; }
+    </style>
+</head>
+<body>
+    <h1>Evento de Digitação em Tempo Real</h1>
+    <input type="text" id="campoTexto" placeholder="Digite algo e veja no console...">
+    <div id="preview">Preview: </div>
+
+    <script>
+        // Capturando o que o usuário digita em tempo real
+        const campoTexto = document.getElementById("campoTexto");
+        const preview = document.getElementById("preview");
+
+        campoTexto.addEventListener("input", function() {
+            const valorAtual = campoTexto.value;
+            console.log("Digitando:", valorAtual);
+            preview.textContent = "Preview: " + valorAtual;
+        });
+    </script>
+</body>
+</html>

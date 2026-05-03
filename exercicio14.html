@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 14 — Manipulação de Estilo com Evento</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; margin: 5px; }
+        #elemento { padding: 20px; font-size: 24px; border: 2px solid #ccc; border-radius: 5px; margin-top: 20px; transition: all 0.3s; }
+    </style>
+</head>
+<body>
+    <h1>Manipulação de Estilo com Evento</h1>
+    <button id="botaoVermelho">Vermelho</button>
+    <button id="botaoAzul">Azul</button>
+    <button id="botaoVerde">Verde</button>
+    <div id="elemento">Clique nos botões para mudar minha cor!</div>
+
+    <script>
+        // Ao clicar nos botões, alterar a cor do elemento
+        const elemento = document.getElementById("elemento");
+
+        document.getElementById("botaoVermelho").addEventListener("click", function() {
+            elemento.style.color = "red";
+        });
+
+        document.getElementById("botaoAzul").addEventListener("click", function() {
+            elemento.style.color = "blue";
+        });
+
+        document.getElementById("botaoVerde").addEventListener("click", function() {
+            elemento.style.color = "green";
+        });
+    </script>
+</body>
+</html>

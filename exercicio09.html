@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 9 — Lista Dinâmica</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        input { padding: 8px; font-size: 16px; margin-right: 10px; }
+        button { padding: 8px 16px; font-size: 16px; cursor: pointer; }
+        ul { margin-top: 20px; }
+        li { padding: 5px; margin: 3px 0; }
+    </style>
+</head>
+<body>
+    <h1>Lista Dinâmica</h1>
+    <input type="text" id="campoTexto" placeholder="Digite um item...">
+    <button id="botaoAdicionar">Adicionar</button>
+    <ul id="lista"></ul>
+
+    <script>
+        // Adicionando itens à lista dinamicamente
+        const campoTexto = document.getElementById("campoTexto");
+        const botaoAdicionar = document.getElementById("botaoAdicionar");
+        const lista = document.getElementById("lista");
+
+        botaoAdicionar.addEventListener("click", function() {
+            const texto = campoTexto.value;
+            if (texto !== "") {
+                const novoItem = document.createElement("li");
+                novoItem.textContent = texto;
+                lista.appendChild(novoItem);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 3 — Alterando Conteúdo HTML</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div id="conteudo">Conteúdo original sem formatação.</div>
+
+    <script>
+        // Selecionando o elemento e substituindo com conteúdo HTML formatado
+        const conteudo = document.getElementById("conteudo");
+        conteudo.innerHTML = "<h2>Novo Título</h2><p>Este é um <strong>novo conteúdo</strong> com <em>formatação HTML</em>!</p>";
+    </script>
+</body>
+</html>
