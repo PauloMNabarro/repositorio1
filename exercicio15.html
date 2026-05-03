@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 15 — Desafio: Sistema de Textos</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f5f5f5; }
+        h1 { color: #333; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .input-area { display: flex; gap: 10px; margin-bottom: 20px; }
+        input { flex: 1; padding: 10px; font-size: 16px; border: 2px solid #ddd; border-radius: 5px; }
+        input:focus { border-color: #4CAF50; outline: none; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; border: none; border-radius: 5px; color: white; }
+        #botaoAdicionar { background-color: #4CAF50; }
+        #botaoAdicionar:hover { background-color: #45a049; }
+        .item { display: flex; justify-content: space-between; align-items: center; padding: 10px; margin: 5px 0; background-color: #f9f9f9; border-radius: 5px; border-left: 4px solid #4CAF50; }
+        .item button { background-color: #f44336; padding: 5px 10px; font-size: 14px; }
+        .item button:hover { background-color: #d32f2f; }
+        #contador { text-align: right; color: #666; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema de Textos</h1>
+        <div class="input-area">
+            <input type="text" id="campoTexto" placeholder="Digite um texto...">
+            <button id="botaoAdicionar">Adicionar</button>
+        </div>
+        <div id="listaTextos"></div>
+        <div id="contador">Total de itens: 0</div>
+    </div>
+
+    <script>
+        const campoTexto = document.getElementById("campoTexto");
+        const botaoAdicionar = document.getElementById("botaoAdicionar");
+        const listaTextos = document.getElementById("listaTextos");
+        const contador = document.getElementById("contador");
+
+        function atualizarContador() {
+            const total = listaTextos.querySelectorAll(".item").length;
+            contador.textContent = "Total de itens: " + total;
+        }
+
+        function adicionarItem() {
+            const texto = campoTexto.value.trim();
+            if (texto !== "") {
+                // Criar elemento do item
+                const item = document.createElement("div");
+                item.className = "item";
+
+                const span = document.createElement("span");
+                span.textContent = texto;
+
+                const botaoRemover = document.createElement("button");
+                botaoRemover.textContent = "Remover";
+                botaoRemover.addEventListener("click", function() {
+                    item.remove();
+                    atualizarContador();
+                });
+
+                item.appendChild(span);
+                item.appendChild(botaoRemover);
+                listaTextos.appendChild(item);
+
+                // Limpar campo e atualizar contador
+                campoTexto.value = "";
+                campoTexto.focus();
+                atualizarContador();
+            }
+        }
+
+        // Evento de clique no botão adicionar
+        botaoAdicionar.addEventListener("click", adicionarItem);
+
+        // Permitir adicionar com Enter
+        campoTexto.addEventListener("keypress", function(evento) {
+            if (evento.key === "Enter") {
+                adicionarItem();
+            }
+        });
+    </script>
+</body>
+</html>

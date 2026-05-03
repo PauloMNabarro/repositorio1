@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 6 — Interação com Input</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        input { padding: 8px; font-size: 16px; margin-right: 10px; }
+        button { padding: 8px 16px; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Interação com Input</h1>
+    <input type="text" id="campoTexto" placeholder="Digite algo aqui...">
+    <button id="botao">Capturar Valor</button>
+
+    <script>
+        // Capturando o valor digitado e exibindo no console
+        const campoTexto = document.getElementById("campoTexto");
+        const botao = document.getElementById("botao");
+
+        botao.addEventListener("click", function() {
+            const valor = campoTexto.value;
+            console.log("Valor digitado:", valor);
+        });
+    </script>
+</body>
+</html>
